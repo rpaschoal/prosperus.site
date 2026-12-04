@@ -1,0 +1,29 @@
+---
+// Logo E: the name in Sora Bold, with the "o" drawn as a lens and its pupil.
+interface Props {
+  size?: string;
+  onBand?: boolean;
+}
+const { size = '1.6rem', onBand = false } = Astro.props;
+const lens = onBand ? 'var(--lens-on-band)' : 'var(--lens)';
+---
+<span class="logo" style={`font-size:${size}`} aria-label="Prosperus" role="img">
+  <span aria-hidden="true">pr</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke={lens} stroke-width="10" /><circle cx="32" cy="32" r="8" fill="var(--pupil)" /></svg><span aria-hidden="true">sperus</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .logo svg {
+    width: 0.78em;
+    height: 0.78em;
+    margin: 0 0.02em;
+    transform: translateY(0.06em);
+  }
+</style>

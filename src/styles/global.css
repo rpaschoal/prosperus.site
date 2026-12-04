@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
+
+/* Palette: Verde Prosperus. The other palettes tried are in the prosperus.branding repository. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f5;
+  --ink: #0f2e22;
+  --muted: #4a5a52;
+  --line: #e3e8e4;
+  --brand: #1f7a4d;
+  --brand-ink: #ffffff;
+  --accent: #f2a93b;
+  --accent-ink: #0f2e22;
+  --band: #0f2e22;
+  --band-ink: #eef4f0;
+  --band-muted: #b5c7bc;
+  --lens: #1f7a4d;
+  --pupil: #f2a93b;
+  --lens-on-band: #8fd6ae;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-band-muted: var(--band-muted);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}

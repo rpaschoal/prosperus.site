@@ -1,0 +1,245 @@
+---
+import Logo from './Logo.astro';
+import {
+  Croissant, Pill, Stethoscope, UtensilsCrossed, ShoppingBasket, Shirt,
+  Cctv, ScanEye, BellRing, EyeOff, ShieldCheck, HardDrive, Lock, MessageCircle, Play,
+} from 'lucide-static';
+
+const steps = [
+  { icon: Cctv, title: 'Conectamos nas suas câmeras', text: 'Um pequeno programa no computador da loja lê as câmeras e o DVR que você já tem. Nada é trocado e a gravação continua como está.' },
+  { icon: ScanEye, title: 'A inteligência acompanha a operação', text: 'Ela conta pessoas por área, mede filas e tempo de espera, e repara quando algo foge do normal.' },
+  { icon: BellRing, title: 'Você recebe só o que importa', text: 'Um relatório no fim do dia e, quando algo merece sua atenção, o vídeo daquele momento para você conferir.' },
+];
+
+const cases = [
+  { icon: Croissant, title: 'Padaria', pain: 'Fila no balcão do pão às 7h e vitrine vazia no fim da tarde.', gain: 'Você sabe em que horário reforçar o balcão e quando a vitrine esvazia.' },
+  { icon: Pill, title: 'Farmácia', pain: 'Balcão sem atendente e movimento na área do caixa.', gain: 'Você vê quanto tempo o balcão ficou sozinho e confere os momentos fora do normal.' },
+  { icon: Stethoscope, title: 'Clínica e consultório', pain: 'Paciente esperando na recepção sem ninguém para atender.', gain: 'Você acompanha o tempo de espera e os horários em que a recepção fica vazia.' },
+  { icon: UtensilsCrossed, title: 'Restaurante e lanchonete', pain: 'Horário de pico com cliente esperando para ser atendido.', gain: 'Você entende o movimento de cada horário e onde a equipe faz falta.' },
+  { icon: ShoppingBasket, title: 'Mercadinho', pain: 'Fila no caixa e movimento depois de fechar.', gain: 'Você recebe o aviso de movimento com a loja fechada e vê as filas do dia.' },
+  { icon: Shirt, title: 'Loja', pain: 'Horários de pico e acesso à área do estoque.', gain: 'Você ajusta a escala pelo movimento real e sabe quando alguém entrou no estoque.' },
+];
+
+const privacy = [
+  { icon: EyeOff, title: 'Sem reconhecimento facial', text: 'A Prosperus não identifica ninguém. Ela olha a operação: áreas, filas, horários.' },
+  { icon: ShieldCheck, title: 'Rostos borrados', text: 'Antes de qualquer imagem passar por inteligência artificial, os rostos são borrados no próprio computador da loja.' },
+  { icon: HardDrive, title: 'A gravação fica com você', text: 'O vídeo completo continua no seu DVR. A Prosperus guarda só os trechos curtos que mostrou para você.' },
+  { icon: Lock, title: 'Dados protegidos', text: 'Acesso com senha e verificação em duas etapas, dados separados por cliente e tratamento conforme a LGPD.' },
+];
+
+const faq = [
+  { q: 'Preciso trocar minhas câmeras?', a: 'Não. A Prosperus usa as câmeras IP e o DVR ou NVR que você já tem. A gente confere a compatibilidade na primeira conversa.' },
+  { q: 'Precisa de algum equipamento novo?', a: 'Só de um computador ligado na loja, que pode ser o que você já usa. Um programa leve roda nele e conversa com as câmeras.' },
+  { q: 'A internet da loja aguenta?', a: 'Sim. O vídeo é analisado no computador da loja. Pela internet saem só números, alguns quadros e os trechos curtos que você vai assistir.' },
+  { q: 'Meus funcionários vão ser vigiados?', a: 'Não. A Prosperus não identifica pessoas e não acompanha o que cada funcionário faz. Ela olha a operação: fila, balcão vazio, movimento fora do horário.' },
+  { q: 'Como recebo os avisos?', a: 'No celular, pelo app no navegador, e por e-mail. Não precisa instalar nada.' },
+  { q: 'Quanto custa?', a: 'Depende do número de câmeras e do que você quer acompanhar. Fale com a gente e montamos a proposta para o seu negócio.' },
+];
+
+const hours = [2, 5, 9, 7, 4, 3, 5, 8, 6, 3];
+---
+<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="#topo" class="text-ink"><Logo size="1.55rem" /></a>
+    <div class="hidden items-center gap-7 text-sm text-muted md:flex">
+      <a href="#como-funciona" class="hover:text-ink">Como funciona</a>
+      <a href="#exemplos" class="hover:text-ink">Exemplos</a>
+      <a href="#privacidade" class="hover:text-ink">Privacidade</a>
+      <a href="#perguntas" class="hover:text-ink">Perguntas</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="https://app.prosperus.cloud" class="hidden text-sm font-medium text-muted hover:text-ink sm:inline">Entrar</a>
+      <a href="#contato" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90">Fale com a gente</a>
+    </div>
+  </nav>
+</header>
+
+<main id="topo">
+  <!-- Hero -->
+  <section class="bg-surface">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_0.9fr] md:py-24">
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-brand">Inteligência para o seu negócio</p>
+        <h1 class="font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl">O terceiro olho do dono, nas câmeras que seu negócio já tem.</h1>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">A Prosperus acompanha a operação pelas câmeras que você já instalou e chama sua atenção só para o que importa: um relatório todo dia e os momentos que merecem você olhar.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#contato" class="rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink hover:opacity-90">Quero conhecer</a>
+          <button type="button" data-whatsapp class="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-5 py-3 font-semibold text-ink hover:border-brand"><span class="[&>svg]:size-5" set:html={MessageCircle} />Falar no WhatsApp</button>
+        </div>
+        <p class="mt-4 text-sm text-muted">Sem trocar câmeras. Sem instalar nada no celular.</p>
+      </div>
+
+      <!-- Phone mockup with an illustrative report -->
+      <div class="mx-auto w-full max-w-sm">
+        <div class="rounded-[2.2rem] border border-line bg-bg p-3 shadow-xl">
+          <div class="rounded-[1.7rem] bg-surface p-4">
+            <div class="mb-3 flex items-center justify-between text-xs text-muted"><span>Padaria do Centro</span><span>Hoje</span></div>
+            <div class="rounded-xl bg-bg p-4">
+              <p class="font-display text-sm font-semibold">Dia movimentado, com pico às 7h</p>
+              <p class="mt-2 text-xs leading-relaxed text-muted">O balcão ficou sem atendente 3 vezes, a maior por 9 minutos, às 15h. A fila passou de 5 pessoas só no pico da manhã.</p>
+              <div class="mt-4 flex h-16 items-end gap-1.5" aria-hidden="true">
+                {hours.map((h, i) => <div class={`flex-1 rounded-sm ${i === 2 ? 'bg-accent' : 'bg-brand'}`} style={`height:${h * 10}%`} />)}
+              </div>
+              <div class="mt-1 flex justify-between text-[10px] text-muted"><span>6h</span><span>11h</span><span>16h</span></div>
+            </div>
+            <div class="mt-3 rounded-xl bg-bg p-3">
+              <p class="mb-2 text-xs font-semibold">Momento para conferir</p>
+              <div class="relative overflow-hidden rounded-lg bg-surface" aria-hidden="true">
+                <svg viewBox="0 0 320 150" class="block w-full">
+                  <rect width="320" height="150" fill="var(--surface)" />
+                  <rect x="0" y="20" width="110" height="70" fill="var(--line)" />
+                  <rect x="8" y="30" width="94" height="8" fill="var(--muted)" opacity=".35" />
+                  <rect x="8" y="48" width="94" height="8" fill="var(--muted)" opacity=".35" />
+                  <rect x="8" y="66" width="94" height="8" fill="var(--muted)" opacity=".35" />
+                  <path d="M150 150 L190 70 L320 70 L320 150 Z" fill="var(--brand)" opacity=".25" />
+                  <rect x="185" y="62" width="135" height="12" rx="3" fill="var(--brand)" opacity=".6" />
+                  <circle cx="262" cy="92" r="11" fill="var(--muted)" opacity=".55" />
+                  <rect x="250" y="104" width="24" height="40" rx="10" fill="var(--muted)" opacity=".55" />
+                  <rect x="285" y="118" width="22" height="20" rx="4" fill="var(--accent)" opacity=".8" />
+                </svg>
+                <span class="absolute inset-0 grid place-items-center"><span class="grid size-10 place-items-center rounded-full bg-bg/90 text-ink [&>svg]:size-5" set:html={Play} /></span>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-muted">15h42. Alguém mexendo numa bolsa atrás do balcão, sem atendente na área.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-xs text-muted">Exemplo ilustrativo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="mx-auto max-w-3xl px-5 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold tracking-tight">Você não consegue estar em todo lugar.</h2>
+    <p class="mt-5 text-lg leading-relaxed text-muted">As câmeras já estão lá, mas ninguém tem tempo de assistir horas de gravação. O balcão que ficou vazio no horário de pico, a fila que fez o cliente desistir, o movimento depois de fechar: tudo isso fica gravado e ninguém vê.</p>
+  </section>
+
+  <!-- How it works -->
+  <section id="como-funciona" class="border-y border-line bg-surface">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight">Como funciona</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <div class="rounded-2xl border border-line bg-bg p-6">
+            <div class="flex items-center gap-3">
+              <span class="grid size-11 place-items-center rounded-xl bg-brand text-brand-ink [&>svg]:size-5" set:html={s.icon} />
+              <span class="font-display text-sm font-semibold text-muted">Passo {i + 1}</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-semibold">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2">
+    <div>
+      <h2 class="font-display text-3xl font-bold tracking-tight">O que chega para você</h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted">A Prosperus entrega inteligência, não horas de vídeo. Você lê em dois minutos e sabe onde agir.</p>
+    </div>
+    <ul class="space-y-5">
+      <li class="rounded-2xl border border-line p-5"><p class="font-display font-semibold">Relatório do dia</p><p class="mt-1 text-muted">Em português simples: como foi o movimento, o que saiu do normal e o que fazer amanhã.</p></li>
+      <li class="rounded-2xl border border-line p-5"><p class="font-display font-semibold">Momentos para conferir</p><p class="mt-1 text-muted">Quando algo merece sua atenção, você recebe o vídeo curto daquele momento. Você assiste e decide.</p></li>
+      <li class="rounded-2xl border border-line p-5"><p class="font-display font-semibold">Movimento por horário</p><p class="mt-1 text-muted">Picos, filas e tempo de balcão vazio, para ajustar a escala pela realidade.</p></li>
+      <li class="rounded-2xl border border-line p-5"><p class="font-display font-semibold">No celular</p><p class="mt-1 text-muted">Pelo navegador e por e-mail, sem instalar nada.</p></li>
+    </ul>
+  </section>
+
+  <!-- Use cases -->
+  <section id="exemplos" class="border-y border-line bg-surface">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight">Feita para o seu tipo de negócio</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">Cada negócio funciona de um jeito. A Prosperus aprende o que importa no seu.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {cases.map((c) => (
+          <div class="rounded-2xl border border-line bg-bg p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-surface text-brand [&>svg]:size-5" set:html={c.icon} />
+            <h3 class="mt-4 font-display text-lg font-semibold">{c.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c.pain}</p>
+            <p class="mt-3 text-sm font-medium leading-relaxed">{c.gain}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacidade" class="bg-band text-band-ink">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <h2 class="font-display text-3xl font-bold tracking-tight">Privacidade em primeiro lugar</h2>
+      <p class="mt-4 max-w-2xl text-lg text-band-muted">A Prosperus olha a operação, não as pessoas.</p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {privacy.map((p) => (
+          <div>
+            <span class="grid size-11 place-items-center rounded-xl bg-white/10 [&>svg]:size-5" style="color: var(--lens-on-band)" set:html={p.icon} />
+            <h3 class="mt-4 font-display font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-band-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="perguntas" class="mx-auto max-w-3xl px-5 py-20">
+    <h2 class="font-display text-3xl font-bold tracking-tight">Perguntas frequentes</h2>
+    <div class="mt-8 divide-y divide-line border-y border-line">
+      {faq.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-display font-semibold">{f.q}<span class="text-brand transition group-open:rotate-45">+</span></summary>
+          <p class="mt-3 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contato" class="border-t border-line bg-surface">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold tracking-tight">Quer ver a Prosperus no seu negócio?</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted">Conte um pouco sobre a sua loja. A gente responde para entender suas câmeras e o que você quer acompanhar.</p>
+        <button type="button" data-whatsapp class="mt-8 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-brand-ink hover:opacity-90"><span class="[&>svg]:size-5" set:html={MessageCircle} />Falar no WhatsApp</button>
+      </div>
+      <form id="form-contato" class="space-y-4 rounded-2xl border border-line bg-bg p-6">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-medium">Nome<input name="nome" required class="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink" /></label>
+          <label class="block text-sm font-medium">Telefone<input name="telefone" type="tel" required class="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink" /></label>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-medium">Negócio<input name="negocio" placeholder="Ex.: padaria" required class="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink" /></label>
+          <label class="block text-sm font-medium">Cidade<input name="cidade" required class="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink" /></label>
+        </div>
+        <label class="block text-sm font-medium">Mensagem<textarea name="mensagem" rows="3" class="mt-1 w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink"></textarea></label>
+        <input name="site" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <button type="submit" class="w-full rounded-lg bg-accent px-5 py-3 font-semibold text-accent-ink hover:opacity-90">Enviar</button>
+        <p class="text-xs text-muted">Usamos seus dados só para responder ao seu contato.</p>
+        <p data-form-status class="hidden text-sm font-medium text-brand"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center">
+    <Logo size="1.3rem" />
+    <div class="flex gap-6">
+      <a href="/privacidade" class="hover:text-ink">Política de privacidade</a>
+      <a href="https://app.prosperus.cloud" class="hover:text-ink">Entrar</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Preview only: the contact Worker is not built yet.
+  const message = 'Contato ainda não está ligado nesta prévia.';
+  document.querySelectorAll<HTMLButtonElement>('[data-whatsapp]').forEach((b) => b.addEventListener('click', () => alert(message)));
+  const form = document.getElementById('form-contato') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    if (status) { status.textContent = message; status.classList.remove('hidden'); }
+  });
+</script>
