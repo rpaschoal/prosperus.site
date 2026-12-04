@@ -22,7 +22,6 @@ Landing page pública da Prosperus. O objetivo é explicar o produto, vender a i
   - O domínio é verificado nas configurações do GitHub Pages da conta.
 - **Contato:** só WhatsApp por enquanto, por um Cloudflare Worker em `contato.prosperus.cloud` (seção abaixo). O formulário saiu em 2026-12-04 e pode voltar depois.
 - **Medição:** Cloudflare Web Analytics, sem cookies e sem banner de consentimento.
-- **E-mail público, se precisar:** `contato@prosperus.cloud` pelo Email Routing do Cloudflare, que encaminha para o e-mail pessoal sem expor ele.
 
 ## WhatsApp sem expor o número
 
@@ -73,14 +72,13 @@ Passos que precisam da conta do Cloudflare:
 1. **Turnstile:** criar o widget `prosperus.cloud` no modo Managed, com o hostname `prosperus.cloud`. A site key vai em `productionSiteKey` de `src/config.ts`. O secret vai para o Worker no passo 2.
 2. **Worker:** na pasta `worker/`, rodar `npx wrangler login`, depois `npx wrangler secret put WHATSAPP_NUMBER` (só dígitos, com 55 e DDD), `npx wrangler secret put TURNSTILE_SECRET` e por fim `npx wrangler deploy`. O domínio `contato.prosperus.cloud` é criado pelo deploy.
 3. **Limite de requisições:** em Security > WAF > Rate limiting rules, uma regra para o hostname `contato.prosperus.cloud`, com o limite que o plano grátis permite (janela de 10 s, por IP).
-4. **Email Routing:** `privacidade@prosperus.cloud` encaminhando para o e-mail pessoal. A página de privacidade cita esse endereço.
-5. **Web Analytics:** adicionar o site e passar o token do beacon, que entra no `Base.astro`.
+4. **Web Analytics:** adicionar o site e passar o token do beacon, que entra no `Base.astro`.
 
 Passos do GitHub Pages:
-6. Ativar o Pages com GitHub Actions, adicionar o workflow de deploy e o arquivo `public/CNAME` com `prosperus.cloud`.
-7. Verificar o domínio nas configurações de Pages da conta, com o registro TXT que o GitHub pedir.
-8. **DNS no Cloudflare, sem proxy (nuvem cinza):**
+5. Ativar o Pages com GitHub Actions, adicionar o workflow de deploy e o arquivo `public/CNAME` com `prosperus.cloud`.
+6. Verificar o domínio nas configurações de Pages da conta, com o registro TXT que o GitHub pedir.
+7. **DNS no Cloudflare, sem proxy (nuvem cinza):**
    - `prosperus.cloud`: registros A para 185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153
    - `www`: CNAME para `rpaschoal.github.io`
    - Depois que o certificado sair, marcar "Enforce HTTPS" no Pages.
-9. Conferir no celular, testar o WhatsApp e checar que o número não aparece no HTML nem no repositório.
+8. Conferir no celular, testar o WhatsApp e checar que o número não aparece no HTML nem no repositório.

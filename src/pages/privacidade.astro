@@ -29,7 +29,7 @@ import Base from '../layouts/Base.astro';
 
       <section>
         <h2>Seus direitos</h2>
-        <p>Você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos e revisão de decisões automatizadas (art. 18 da LGPD). Escreva para <a href="mailto:privacidade@prosperus.cloud">privacidade@prosperus.cloud</a> e respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+        <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, além dos outros direitos do art. 18 da LGPD. Basta pedir pelo nosso <button type="button" data-whatsapp class="link">WhatsApp</button>. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
       </section>
 
       <section>
@@ -71,9 +71,13 @@ import Base from '../layouts/Base.astro';
   .prose-prosperus :global(li + li) {
     margin-top: 0.5rem;
   }
-  .prose-prosperus :global(a) {
+  .prose-prosperus :global(a),
+  .prose-prosperus :global(.link) {
     color: var(--brand);
     text-decoration: underline;
+  }
+  .prose-prosperus :global(.link) {
+    cursor: pointer;
   }
   .prose-prosperus :global(p),
   .prose-prosperus :global(li) {
