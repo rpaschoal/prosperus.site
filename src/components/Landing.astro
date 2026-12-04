@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import {
   ShoppingCart, Store, Warehouse, Fuel, Pill, Stethoscope, UtensilsCrossed, ShoppingBag,
   Cctv, BrainCircuit, BellRing, EyeOff, ShieldCheck, HardDrive, Lock, MessageCircle, Play,
@@ -41,22 +40,6 @@ const faq = [
 
 const hours = [3, 4, 5, 6, 5, 4, 5, 7, 10, 8, 4];
 ---
-<header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-    <a href="#topo" class="text-ink"><Logo size="1.55rem" /></a>
-    <div class="hidden items-center gap-7 text-sm text-muted md:flex">
-      <a href="#como-funciona" class="hover:text-ink">Como funciona</a>
-      <a href="#exemplos" class="hover:text-ink">Exemplos</a>
-      <a href="#privacidade" class="hover:text-ink">Privacidade</a>
-      <a href="#perguntas" class="hover:text-ink">Perguntas</a>
-    </div>
-    <div class="flex items-center gap-3">
-      <a href="https://app.prosperus.cloud" class="hidden text-sm font-medium text-muted hover:text-ink sm:inline">Entrar</a>
-      <button type="button" data-whatsapp class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90">Fale com a gente</button>
-    </div>
-  </nav>
-</header>
-
 <main id="topo">
   <!-- Hero -->
   <section class="bg-surface">
@@ -207,20 +190,3 @@ const hours = [3, 4, 5, 6, 5, 4, 5, 7, 10, 8, 4];
     </div>
   </section>
 </main>
-
-<footer class="border-t border-line">
-  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:items-center">
-    <Logo size="1.3rem" />
-    <div class="flex gap-6">
-      <a href="/privacidade" class="hover:text-ink">Política de privacidade</a>
-      <a href="https://app.prosperus.cloud" class="hover:text-ink">Entrar</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Preview only: the WhatsApp Worker is not built yet.
-  document.querySelectorAll<HTMLButtonElement>('[data-whatsapp]').forEach((b) =>
-    b.addEventListener('click', () => alert('O WhatsApp ainda não está ligado nesta prévia.')),
-  );
-</script>

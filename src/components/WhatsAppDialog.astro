@@ -1,0 +1,70 @@
+---
+import { contact } from '../config';
+---
+<dialog id="whatsapp-dialog" class="m-auto w-[min(92vw,24rem)] rounded-2xl border border-line bg-bg p-6 text-ink shadow-xl backdrop:bg-black/40">
+  <p class="font-display text-lg font-semibold">Abrindo o WhatsApp</p>
+  <p data-status class="mt-2 text-sm text-muted">Só um instante, estamos confirmando que você não é um robô.</p>
+  <div data-widget class="mt-4 flex justify-center"></div>
+  <form method="dialog" class="mt-4 text-right">
+    <button class="rounded-lg px-4 py-2 text-sm font-medium text-muted hover:text-ink">Cancelar</button>
+  </form>
+</dialog>
+
+<script is:inline define:vars={{ siteKey: contact.turnstileSiteKey, endpoint: contact.whatsappEndpoint }}>
+  // The number never reaches the page. After Turnstile passes, the Worker returns the wa.me link.
+  const dialog = document.getElementById('whatsapp-dialog');
+  const status = dialog.querySelector('[data-status]');
+  const widget = dialog.querySelector('[data-widget]');
+  let widgetId = null;
+
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onload = () => resolve(window.turnstile);
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  function fail() {
+    status.textContent = 'Não deu certo agora. Tente de novo em instantes.';
+  }
+
+  async function open() {
+    status.textContent = 'Só um instante, estamos confirmando que você não é um robô.';
+    dialog.showModal();
+    if (!siteKey) return fail();
+    try {
+      const turnstile = await loadTurnstile();
+      if (widgetId !== null) turnstile.remove(widgetId);
+      widgetId = turnstile.render(widget, {
+        sitekey: siteKey,
+        appearance: 'interaction-only',
+        language: 'pt-br',
+        callback: async (token) => {
+          try {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token }),
+            });
+            if (!response.ok) return fail();
+            const { url } = await response.json();
+            status.textContent = 'Pronto, abrindo o WhatsApp.';
+            window.location.href = url;
+          } catch {
+            fail();
+          }
+        },
+        'error-callback': fail,
+      });
+    } catch {
+      fail();
+    }
+  }
+
+  document.querySelectorAll('[data-whatsapp]').forEach((button) => button.addEventListener('click', open));
+</script>

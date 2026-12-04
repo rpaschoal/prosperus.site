@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npm run dev`. .dev.vars is ignored by git.
+# Cloudflare's Turnstile test secret accepts any token. Its replies carry hostname example.com,
+# so the hostname check is off locally.
+WHATSAPP_NUMBER=5531900000000
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+ALLOWED_ORIGIN=http://localhost:4321
+TURNSTILE_HOSTNAME=

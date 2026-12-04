@@ -1,0 +1,12 @@
+{
+  // Contact Worker for prosperus.cloud. Secrets (WHATSAPP_NUMBER, TURNSTILE_SECRET) are set with
+  // `npx wrangler secret put <NAME>` and never live in this repository.
+  "name": "prosperus-contato",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "contato.prosperus.cloud", "custom_domain": true }],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://prosperus.cloud",
+    "TURNSTILE_HOSTNAME": "prosperus.cloud"
+  }
+}

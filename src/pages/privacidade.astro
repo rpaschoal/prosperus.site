@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Política de privacidade | Prosperus" description="Como o site da Prosperus trata dados pessoais e como a plataforma cuida das imagens.">
+  <main class="mx-auto max-w-3xl px-5 py-16">
+    <h1 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Política de privacidade</h1>
+    <p class="mt-3 text-sm text-muted">Atualizada em 4 de dezembro de 2026.</p>
+
+    <div class="prose-prosperus mt-10 space-y-10 leading-relaxed">
+      <section>
+        <p>A Prosperus é uma plataforma de inteligência operacional que usa as câmeras que um negócio já tem. Esta política explica quais dados pessoais este site (prosperus.cloud) trata, para quê e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).</p>
+      </section>
+
+      <section>
+        <h2>O que este site trata</h2>
+        <ul>
+          <li><strong>Hospedagem.</strong> O site é hospedado pelo GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP e o navegador, para manter o serviço seguro e funcionando.</li>
+          <li><strong>Medição de audiência.</strong> Usamos o Cloudflare Web Analytics, que conta visitas sem cookies e sem identificar quem visita. Vemos só números agregados, como páginas vistas, país e tipo de navegador.</li>
+          <li><strong>Verificação anti-robô.</strong> Quando você clica em "Falar no WhatsApp", o Cloudflare Turnstile verifica sinais técnicos do navegador para confirmar que é uma pessoa e não um robô. Isso protege o nosso contato de spam. Esses dados não são usados para nenhuma outra finalidade.</li>
+          <li><strong>Conversa pelo WhatsApp.</strong> A conversa acontece no WhatsApp, que segue os termos e a política de privacidade da Meta. Recebemos o seu número, o seu nome de perfil e as mensagens que você enviar, e usamos tudo isso só para responder e conversar sobre a Prosperus.</li>
+        </ul>
+        <p>O site não tem formulário, não usa cookies de publicidade ou de rastreamento e não vende nem compartilha dados com terceiros para marketing.</p>
+      </section>
+
+      <section>
+        <h2>Bases legais e por quanto tempo</h2>
+        <p>Tratamos os dados de acesso e de medição com base no legítimo interesse de manter o site seguro e entender o seu uso (art. 7º, IX). Tratamos as conversas pelo WhatsApp para atender ao seu pedido de contato e, se for o caso, preparar uma proposta (art. 7º, V). Guardamos as conversas enquanto durar o relacionamento comercial ou até você pedir para apagar, salvo quando a lei exigir guardar por mais tempo.</p>
+      </section>
+
+      <section>
+        <h2>Seus direitos</h2>
+        <p>Você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre com quem compartilhamos e revisão de decisões automatizadas (art. 18 da LGPD). Escreva para <a href="mailto:privacidade@prosperus.cloud">privacidade@prosperus.cloud</a> e respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+      </section>
+
+      <section>
+        <h2>Como a plataforma cuida das imagens</h2>
+        <p>Esta parte resume como a Prosperus trata as imagens das câmeras dos negócios que atende. O tratamento em cada negócio segue o contrato com aquele cliente, que é quem decide sobre as imagens do seu estabelecimento.</p>
+        <ul>
+          <li>A Prosperus não faz reconhecimento facial e não identifica pessoas. Ela acompanha a operação: áreas, filas, horários.</li>
+          <li>Antes de qualquer imagem passar por inteligência artificial, os rostos são borrados.</li>
+          <li>A gravação completa continua no sistema de gravação do próprio cliente.</li>
+          <li>A Prosperus guarda só os trechos curtos que mostrou ao cliente, por até 30 dias.</li>
+          <li>Os dados de cada cliente ficam separados, com acesso por senha e verificação em duas etapas.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Mudanças nesta política</h2>
+        <p>Podemos atualizar esta política quando o site ou a plataforma mudarem. A data no topo da página mostra a última atualização.</p>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .prose-prosperus :global(h2) {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .prose-prosperus :global(p + p),
+  .prose-prosperus :global(ul + p),
+  .prose-prosperus :global(p + ul) {
+    margin-top: 0.75rem;
+  }
+  .prose-prosperus :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-prosperus :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .prose-prosperus :global(a) {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+  .prose-prosperus :global(p),
+  .prose-prosperus :global(li) {
+    color: var(--muted);
+  }
+  .prose-prosperus :global(strong) {
+    color: var(--ink);
+  }
+</style>
